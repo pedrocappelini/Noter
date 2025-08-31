@@ -4,16 +4,13 @@ if (!process.contextIsolated) {
   throw new Error("Preload scripts must have contextIsolation enabled.");
 }
 
+const validChannels = ["minimize-window", "maximize-window", "close-window"];
+
 try {
   contextBridge.exposeInMainWorld("ipcRender", {
-    send: (channel: string) => {
-      const validChannels = [
-        "minimize-window",
-        "maximize-window",
-        "close-window",
-      ];
+    send: (channel: string, ...data: any) => {
       if (validChannels.includes(channel)) {
-        ipcRenderer;
+        ipcRenderer.send(channel, ...data);
       }
     },
   });

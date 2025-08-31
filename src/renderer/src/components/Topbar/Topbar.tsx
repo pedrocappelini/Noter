@@ -5,6 +5,7 @@ const Topbar: React.FC = () => {
   const [isCHovered, setIsCHovered] = useState(false);
   const [isMaxHovered, setMaxIsHovered] = useState(false);
   const [isMinHovered, setIsMinHovered] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   return (
     <nav className={styles.topbar}>
       <div className={styles.title}> NOTER </div>
@@ -26,11 +27,14 @@ const Topbar: React.FC = () => {
             className={
               !isMaxHovered ? styles.closeButton : styles.maxButtonHover
             }
-            onClick={() => window.ipcRender.send("maximize-window")}
+            onClick={() => {
+              (window.ipcRender.send("maximize-window"),
+                setIsFullscreen(!isFullscreen));
+            }}
             onMouseEnter={() => setMaxIsHovered(true)}
             onMouseLeave={() => setMaxIsHovered(false)}
           >
-            &#128470;
+            {isFullscreen ? "🗗" : "🗖"}
           </button>
           <button
             className={
