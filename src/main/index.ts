@@ -5,16 +5,40 @@ import icon from "../../resources/icon.png?asset";
 
 function createWindow(): void {
   const mainWindow = new BrowserWindow({
-    width: 900,
-    height: 670,
+    width: 300,
+    height: 370,
     show: false,
     autoHideMenuBar: true,
+    alwaysOnTop: true,
+    center: true,
+    title: "Noter",
+    frame: false,
+    titleBarStyle: "hidden",
     ...(process.platform === "linux" ? { icon } : {}),
     webPreferences: {
       preload: join(__dirname, "../preload/index.js"),
       sandbox: true,
       contextIsolation: true,
     },
+  });
+
+  ipcMain.on("minimize-window", () => {
+    const win = BrowserWindow.getFocusedWindow();
+    win?.minimize();
+  });
+
+  ipcMain.on("maximize-window", () => {
+    const win = BrowserWindow.getFocusedWindow();
+    if (win?.isMaximized()) {
+      win?.unmaximize();
+    } else {
+      win?.maximize();
+    }
+  });
+
+  ipcMain.on("close-window", () => {
+    const win = BrowserWindow.getFocusedWindow();
+    win?.close();
   });
 
   mainWindow.on("ready-to-show", () => {
